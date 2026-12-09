@@ -33,7 +33,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .ig .period{margin:4px 0 0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
 .ig .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .ig .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
-.ig .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:var(--cds-gap-md)}
+.ig .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:var(--cds-gap-md)}
 .ig .tile .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap;display:block;margin:4px 0}
 .ig .split{display:block;font-size:var(--cds-font-size-caption);margin-top:2px}
 .ig .split b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
@@ -109,20 +109,30 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .ig .tg{flex:1}
 .ig .chart{min-height:200px}
 }
-.ttl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dsw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-bg)}.dsw a{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1.1;padding:4px 18px;border-radius:999px;text-decoration:none;color:var(--color-fg-muted);transition:background .15s,color .15s}.dsw a:hover{color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 7%,transparent)}.dsw a.on{background:var(--color-fg);color:var(--color-bg)}@media (max-width:640px){.dsw a{font-size:1.5rem;padding:3px 14px}.ttl{gap:10px}}</style>
+.ttl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dsw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-bg)}.dsw a{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1.1;padding:4px 18px;border-radius:999px;text-decoration:none;color:var(--color-fg-muted);transition:background .15s,color .15s}.dsw a:hover{color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 7%,transparent)}.dsw a.on{background:var(--color-fg);color:var(--color-bg)}.appico{width:44px;height:44px;border-radius:11px;flex:none;display:inline-block}.appico.av{background:linear-gradient(135deg,#3b6fb6 0%,#2f9e8f 55%,#d9822b 100%);box-shadow:0 2px 8px rgba(0,0,0,.18)}.appico.ig{background:var(--color-bg);border:1.5px solid var(--color-border-line);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--color-fg) 4%,transparent)}@media (max-width:640px){.appico{width:36px;height:36px;border-radius:9px}}@media (max-width:640px){.dsw a{font-size:1.5rem;padding:3px 14px}.ttl{gap:10px}}</style>
 </head>
 <body>
 <div class="wrap">
 <p id="loading">Загружаю данные…</p>
 <div class='ig' lang='ru' id='app' hidden>
 <header id='top'>
-<div class='row'><div class="ttl"><h1>Дэшборд</h1><nav class="dsw" aria-label="Дэшборд"><a href="https://evgenyoz.github.io/insta/" class="on" aria-current="page">Инста</a><a href="https://evgenyoz.github.io/avito/">Авито</a></nav></div><select class='dash-select' id='monthSel' data-draw='monthSel' aria-label='Месяц'></select></div>
+<div class='row'><div class="ttl"><h1>Дэшборд</h1><nav class="dsw" aria-label="Дэшборд"><a href="https://evgenyoz.github.io/insta/" class="on" aria-current="page">Инста</a><a href="https://evgenyoz.github.io/avito/">Авито</a></nav><span class="appico ig" aria-hidden="true"></span></div><select class='dash-select' id='monthSel' data-draw='monthSel' aria-label='Месяц'></select></div>
 <p class='period' data-draw='period'>—</p>
 <p class='muted' style='margin:4px 0 0;font-size:var(--cds-font-size-body)'>Обновляется каждый день: цифры CRM и заявок — после 16:40 и 22:00 МСК, статистика Instagram — после 21:38 МСК (через 10–20 минут после старта).</p>
 </header>
 
+<section id='kpi-money'>
+<p class='grp'>1. Деньги</p>
+<div class='tiles'>
+<div class='card tile'><span class='muted'>Выручка (оплачено)</span><span class='v' data-draw='tRev'>—</span><span class='split'><b data-draw='tSalesN'>—</b> оплат: комплекты <b data-draw='tKits'>—</b> · прессы <b data-draw='tPress'>—</b></span></div>
+<div class='card tile'><span class='muted'>Валовая прибыль (50%)</span><span class='v' data-draw='tGross'>—</span><span class='split' data-draw='tPlan'>—</span><div class='bar' data-draw='tPlanBar'></div></div>
+<div class='card tile'><span class='muted'>Расходы</span><span class='v' data-draw='tCosts'>—</span><span class='split'>команда <b data-draw='tTeam'>—</b> · канал <b data-draw='tAds'>—</b></span></div>
+<div class='card tile'><span class='muted'>Прибыль канала</span><span class='v' data-draw='tNet'>—</span><span class='split muted'>валовая минус расходы</span><span class='split' data-draw='tNetGoal'>—</span><div class='bar' data-draw='tNetBar'></div></div>
+</div>
+</section>
+
 <section id='kpi-insta'>
-<p class='grp'>1. Instagram и заявки</p>
+<p class='grp'>2. Instagram и заявки</p>
 <div class='tiles'>
 <div class='card tile'><span class='muted'>Просмотры (касания)</span><span class='v' data-draw='tViews'>—</span><span class='split'>охват <b data-draw='tReach'>—</b></span><span class='split muted' data-draw='tIgNote'>—</span></div>
 <div class='card tile'><span class='muted'>Новые подписки</span><span class='v' data-draw='tFollowed'>—</span><span class='split'>чистый прирост <b data-draw='tFol'>—</b> · отписались <b data-draw='tUnf'>—</b></span></div>
@@ -130,16 +140,6 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 <div class='card tile'><span class='muted'>Переходы в профиль</span><span class='v' data-draw='tVisits'>—</span><span class='split'>клики по ссылке <b data-draw='tLinks'>—</b> · взаимодействия <b data-draw='tInter'>—</b></span></div>
 <div class='card tile'><span class='muted'>Написали кодовое слово</span><span class='v' data-draw='tCp'>—</span><span class='split'>дошли до цели <b data-draw='tCpConv'>—</b></span></div>
 <div class='card tile'><span class='muted'>Новые касания в CRM</span><span class='v' data-draw='tDeals'>—</span><span class='split'>дали телефон <b data-draw='tPhone'>—</b> · счетов <b data-draw='tInv'>—</b></span></div>
-</div>
-</section>
-
-<section id='kpi-money'>
-<p class='grp'>2. Деньги</p>
-<div class='tiles'>
-<div class='card tile'><span class='muted'>Выручка (оплачено)</span><span class='v' data-draw='tRev'>—</span><span class='split'><b data-draw='tSalesN'>—</b> оплат: комплекты <b data-draw='tKits'>—</b> · прессы <b data-draw='tPress'>—</b></span></div>
-<div class='card tile'><span class='muted'>Валовая прибыль (50%)</span><span class='v' data-draw='tGross'>—</span><span class='split' data-draw='tPlan'>—</span><div class='bar' data-draw='tPlanBar'></div></div>
-<div class='card tile'><span class='muted'>Расходы</span><span class='v' data-draw='tCosts'>—</span><span class='split'>команда <b data-draw='tTeam'>—</b> · канал <b data-draw='tAds'>—</b></span></div>
-<div class='card tile'><span class='muted'>Прибыль канала</span><span class='v' data-draw='tNet'>—</span><span class='split muted'>валовая минус расходы</span></div>
 </div>
 </section>
 
@@ -375,6 +375,9 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
   dash.draw('tIgNote', (el) => { const r = k0(); el.textContent = r ? r.ig_note : ''; });
   dash.draw('tPlan', (el) => { const r = k0(); el.textContent = !r ? '—' : r.plan ? pct(r.plan_pct) + ' плана ' + rub(r.plan) : 'план на месяц не ставился'; });
   dash.draw('tPlanBar', (el) => { const r = k0(); el.hidden = !(r && r.plan); el.replaceChildren(); if (r && r.plan) { const i = document.createElement('i'); i.style.width = Math.min(100, r.plan_pct) + '%'; el.append(i); } });
+  const NET_GOAL = (m) => (m || '') >= '2026-12' ? 500000 : 0;
+  dash.draw('tNetGoal', (el) => { const r = k0(), g = NET_GOAL(dash.params().month); el.textContent = !r ? '—' : g ? 'цель ' + rub(g) + ' чистыми · ' + pct(Math.round(Math.max(0, r.net) / g * 1000) / 10) : 'цель на месяц не ставилась'; });
+  dash.draw('tNetBar', (el) => { const r = k0(), g = NET_GOAL(dash.params().month); el.hidden = !(r && g); el.replaceChildren(); if (r && g) { const i = document.createElement('i'); i.style.width = Math.max(0, Math.min(100, r.net / g * 100)) + '%'; el.append(i); } });
   dash.draw('monthSel', (sel) => { const d = ok('months') || []; const cur = M();
     const list = d.length ? d.map((r) => r.month) : [cur];
     sel.replaceChildren(...list.slice().reverse().map((m) => new Option(mLabel(m), m))); sel.value = cur;
