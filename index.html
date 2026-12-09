@@ -109,16 +109,16 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .ig .tg{flex:1}
 .ig .chart{min-height:200px}
 }
-.ttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#dashSel{font-weight:600}</style>
+.ttl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dsw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-bg)}.dsw a{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1.1;padding:4px 18px;border-radius:999px;text-decoration:none;color:var(--color-fg-muted);transition:background .15s,color .15s}.dsw a:hover{color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 7%,transparent)}.dsw a.on{background:var(--color-fg);color:var(--color-bg)}@media (max-width:640px){.dsw a{font-size:1.5rem;padding:3px 14px}.ttl{gap:10px}}</style>
 </head>
 <body>
 <div class="wrap">
 <p id="loading">Загружаю данные…</p>
 <div class='ig' lang='ru' id='app' hidden>
 <header id='top'>
-<div class='row'><div class="ttl"><h1>Дэшборд</h1><select class="dash-select" id="dashSel" aria-label="Дэшборд" onchange="location.href=this.value"><option value="https://evgenyoz.github.io/insta/" selected>Инста</option><option value="https://evgenyoz.github.io/avito/">Авито</option></select></div><select class='dash-select' id='monthSel' data-draw='monthSel' aria-label='Месяц'></select></div>
+<div class='row'><div class="ttl"><h1>Дэшборд</h1><nav class="dsw" aria-label="Дэшборд"><a href="https://evgenyoz.github.io/insta/" class="on" aria-current="page">Инста</a><a href="https://evgenyoz.github.io/avito/">Авито</a></nav></div><select class='dash-select' id='monthSel' data-draw='monthSel' aria-label='Месяц'></select></div>
 <p class='period' data-draw='period'>—</p>
-<p class='muted' style='margin:2px 0 0'>Обновляется каждый день: цифры CRM и заявок — после 16:40 и 22:00 МСК, статистика Instagram — после 21:38 МСК (через 10–20 минут после старта).</p>
+<p class='muted' style='margin:4px 0 0;font-size:var(--cds-font-size-body)'>Обновляется каждый день: цифры CRM и заявок — после 16:40 и 22:00 МСК, статистика Instagram — после 21:38 МСК (через 10–20 минут после старта).</p>
 </header>
 
 <section id='kpi-insta'>
