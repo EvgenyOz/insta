@@ -109,14 +109,14 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .ig .tg{flex:1}
 .ig .chart{min-height:200px}
 }
-</style>
+.ttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#dashSel{font-weight:600}</style>
 </head>
 <body>
 <div class="wrap">
 <p id="loading">Загружаю данные…</p>
 <div class='ig' lang='ru' id='app' hidden>
 <header id='top'>
-<div class='row'><h1>Дэшборд Инста</h1><select class='dash-select' id='monthSel' data-draw='monthSel' aria-label='Месяц'></select></div>
+<div class='row'><div class="ttl"><h1>Дэшборд</h1><select class="dash-select" id="dashSel" aria-label="Дэшборд" onchange="location.href=this.value"><option value="https://evgenyoz.github.io/insta/" selected>Инста</option><option value="https://evgenyoz.github.io/avito/">Авито</option></select></div><select class='dash-select' id='monthSel' data-draw='monthSel' aria-label='Месяц'></select></div>
 <p class='period' data-draw='period'>—</p>
 </header>
 
@@ -514,5 +514,6 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
   window.__start();
 }
 </script>
+<script>addEventListener("pageshow",()=>{const s=document.getElementById("dashSel");if(s)s.value=s.querySelector("[selected]").value;});</script>
 </body>
 </html>
