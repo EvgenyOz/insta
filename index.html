@@ -55,6 +55,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .ig th,.ig td{padding:6px 7px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
 .ig th:first-child,.ig td:first-child{text-align:left}
 .ig td.w{text-align:left;white-space:normal}
+.ig .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(22em,1fr));gap:var(--cds-gap-md)}
 .ig th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .ig td .sub{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .ig td a{color:inherit}
@@ -92,6 +93,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .ig .foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
 #loading{padding:40px 0;color:var(--color-fg-muted)}
 @media (max-width:640px){
+.ig .grid2{grid-template-columns:1fr}
 .ig{gap:var(--cds-gap-md)}
 .ig .card{padding:12px}
 .ig .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -188,8 +190,21 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 <div class='scroll'><table class='cmp'><thead data-draw='cmpHead'></thead><tbody data-draw='cmpRows'></tbody></table></div>
 </section>
 
+<section class='grid2'>
+<div class='card' id='sales'><h2>8. Продажи месяца</h2>
+<p class='muted'>Из чего сложилась выручка: каждая оплата месяца. Месяц продажи — первый переход сделки в «6. Оплата». Номер сделки — ссылка в Битрикс24.</p>
+<div class='scroll'><table>
+<thead><tr><th>Сделка · товар</th><th>Оплата</th><th>Сумма</th><th>Менеджер</th></tr></thead>
+<tbody data-draw='salesRows'></tbody></table></div></div>
+<div class='card' id='pipe'><h2>9. Горячие сделки сейчас</h2>
+<p class='muted'>Только то, что горит: комплекты (от 50 000 ₽) с контактом за последние 3 недели и прессы — если контакт был не больше 3 дней назад. Свежие сверху, не больше 15. Красным — без контакта больше 7 дней. Всего открытых сделок с суммой на стадиях 3–5: <b data-draw='pipeTotal'>—</b>.</p>
+<div class='scroll'><table>
+<thead><tr><th>Сделка</th><th>Стадия</th><th>Сумма</th><th>Контакт</th></tr></thead>
+<tbody data-draw='pipeRows'></tbody></table></div></div>
+</section>
+
 <section class='card' id='media'>
-<h2>8. Медиа: лучшие креативы и разбор месяца</h2>
+<h2>10. Медиа: лучшие креативы и разбор месяца</h2>
 <p class='muted'>Топ-10 публикаций выбранного месяца по просмотрам, без сторис, цифры за всё время жизни поста (Meta Business Suite). Сохранения и подписки важнее просмотров: сохраняют те, кто думает купить. «—» в сохранениях — пост клиента или блогера.</p>
 <p class='muted'><b>Связка «креатив → заявка».</b> «Комментарии» — комментарии под постом; у нас это в основном кодовые слова (ГАЙД, КОМПЛЕКТ), то есть прямые заявки с этого креатива. «Кодовых слов за 3 дня» — сколько всего человек написали кодовое слово в день выхода и два дня после; это верхняя оценка, в неё попадают и другие публикации тех же дней.</p>
 <div class='scroll'><table>
@@ -221,7 +236,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 {
   // ---- минимальная среда: датасеты, расчёты, отрисовки ----
   const FILES = {cp_arch: 'cp_arch', cp_cur: 'cp_cur', deals_arch: 'deals_arch', deals_cur: 'deals_cur', sales_arch: 'sales_arch', sales_cur: 'sales_cur',
-    insta_monthly: 'insta_monthly', ads: 'ads', insta_unfollows: 'insta_unfollows', team_costs: 'team', insta_daily: 'insta_daily', top_posts: 'top_posts', content_types: 'content_types', stamp: 'stamp'};
+    insta_monthly: 'insta_monthly', ads: 'ads', insta_unfollows: 'insta_unfollows', team_costs: 'team', insta_daily: 'insta_daily', top_posts: 'top_posts', content_types: 'content_types', stamp: 'stamp', pipeline: 'pipeline'};
   const DS = {}, CALC = {}, RES = {}, DRAW = {}, ON = [];
   const params = {};
   const parseCSV = (text) => { const rows = []; let row = [], f = '', q = false;
@@ -302,6 +317,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
     ['followed', 'unfollowed', 'followers_net'].forEach((f) => { p[f] = c[f] != null && fDays ? Math.round(c[f] * c.days / fDays) : null; });
     p.g8_sum = p.g8_n * 299; p.net = p.gross - p.costs; p.plan_pct = p.plan ? Math.round(p.gross / p.plan * 1000) / 10 : null; return unitCosts(p, true); };
 
+  dash.calc('sales_m', {inputs: ['sales_arch', 'sales_cur'], fn: (arch, cur) => all(arch, cur).filter((r) => r.month === M()).sort((a, b) => a.pay_date < b.pay_date ? 1 : -1)});
   dash.calc('months', {inputs: ['deals_arch', 'deals_cur'], fn: (arch, cur) => [...new Set(all(arch, cur).map(ym).filter(Boolean))].sort().map((month) => ({month}))});
   dash.calc('kpi', {inputs: ['cp_arch', 'cp_cur', 'deals_arch', 'deals_cur', 'sales_arch', 'sales_cur', 'insta_monthly', 'ads', 'insta_unfollows', 'team_costs'],
     fn: (cpA, cpC, dA, dC, sA, sC, ig, ads, uf, team) => [oneMonth(M(), all(cpA, cpC), all(dA, dC), all(sA, sC), ig || [], ads || [], uf, team)]});
@@ -503,6 +519,25 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
         td.append(v); }); }); });
 
   const dm = (s) => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '—';
+  const link = (deal, text) => { if (!/^\d+$/.test(String(deal || ''))) { const sp = document.createElement('span'); sp.textContent = text; return sp; }
+    const a = document.createElement('a'); a.href = 'https://profitm.bitrix24.ru/crm/deal/details/' + Number(deal) + '/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; };
+  dash.draw('salesRows', (tb) => { const d = ok('sales_m'); tb.replaceChildren(); if (!d || !d.length) return fail(tb, 4);
+    let tot = 0;
+    d.forEach((r) => { tot += +r.amount || 0; const tr = tb.insertRow(); const c = tr.insertCell(); c.className = 'w';
+      c.append(link(r.deal, r.deal ? (r.client || 'Сделка') + ' · ' + r.deal : (r.kind || 'Продажа'))); const s = document.createElement('span'); s.className = 'sub'; s.textContent = [r.deal ? (r.product || r.kind) : '', r.note].filter(Boolean).join(' · '); c.append(s);
+      tr.insertCell().textContent = dm(r.pay_date); const a = tr.insertCell(); a.textContent = rub(+r.amount || 0); if (!(+r.amount)) a.className = 'bad'; tr.insertCell().textContent = r.manager || ''; });
+    const tr = tb.insertRow(); const c = tr.insertCell(); c.className = 'w'; const b = document.createElement('b'); b.textContent = 'Итого: ' + d.length + ' опл.'; c.append(b);
+    tr.insertCell(); const t = tr.insertCell(); const bb = document.createElement('b'); bb.textContent = rub(tot); t.append(bb); tr.insertCell(); });
+  dash.draw('pipeTotal', (el) => { const d = ok('pipeline'); el.textContent = d ? n0(d.length) : '—'; });
+  dash.draw('pipeRows', (tb) => { const d = ok('pipeline'); tb.replaceChildren(); if (!d || !d.length) return fail(tb, 4);
+    const st = ok('stamp'), now = st && st[0] ? new Date(String(st[0].updated_at).slice(0, 10) + 'T12:00:00Z') : new Date();
+    const age = (r) => r.last_contact ? Math.round((now - new Date(r.last_contact + 'T12:00:00Z')) / 864e5) : 999;
+    const hot = d.filter((r) => (+r.amount >= 50000 && age(r) <= 21) || (+r.amount < 50000 && age(r) <= 3)).sort((a, b) => age(a) - age(b) || b.amount - a.amount).slice(0, 15);
+    if (!hot.length) return fail(tb, 4);
+    hot.forEach((r) => { const tr = tb.insertRow(); const c = tr.insertCell(); c.className = 'w'; c.append(link(r.deal, r.client + ' · ' + r.deal));
+      const s = document.createElement('span'); s.className = 'sub'; s.textContent = r.manager; c.append(s);
+      tr.insertCell().textContent = r.stage; tr.insertCell().textContent = rub(+r.amount || 0);
+      const days = age(r); const td = tr.insertCell(); td.textContent = days >= 999 ? '—' : days <= 0 ? 'сегодня' : days + ' дн. назад'; if (days > 7) td.className = 'bad'; }); });
   dash.draw('topRows', (tb) => { const d = ok('top_m'); tb.replaceChildren(); if (!d || !d.length) return fail(tb, 8);
     const best = (f) => Math.max(...d.map((r) => r[f] || 0));
     d.forEach((r, ri) => { const tr = tb.insertRow(); const c = tr.insertCell(); c.className = 'w';
